@@ -1,0 +1,51 @@
+#!/bin/bash
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# shellcheck disable=SC2154
+# shellcheck disable=SC2086
+
+set -eu
+
+############################## BINDPLANE COLLECTOR #######################################
+
+# Install the Bindplane version
+wget https://github.com/observIQ/bindplane-otel-collector/releases/download/v${bindplane_version}/observiq-otel-collector_v${bindplane_version}_linux_amd64.deb
+sudo dpkg -i --force-overwrite ./observiq-otel-collector_v${bindplane_version}_linux_amd64.deb
+
+# Copy in the Bindplane config file
+cat <<EOF >/opt/observiq-otel-collector/config.yaml
+${bindplane_config}
+EOF
+
+# Start the Bindplane service
+sudo systemctl enable --now observiq-otel-collector
+
+############################## LOG GENERATOR ##########################################
+
+# Install the Log Generator
+cd /root
+wget https://github.com/mingrammer/flog/releases/download/v${flog_version}/flog_${flog_version}_linux_amd64.tar.gz
+tar xvzf flog_${flog_version}_linux_amd64.tar.gz
+
+# Configure the cron job
+cat <<EOF >/etc/cron.hourly/flog
+#!/bin/bash
+for ((n=1; n<3600; n++)); do
+  /root/flog --format json --number 1 >> /var/log/apache.json
+  sleep 1
+done
+EOF
+
+chmod 744 /etc/cron.hourly/flog
