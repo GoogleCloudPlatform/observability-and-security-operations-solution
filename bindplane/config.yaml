@@ -54,16 +54,6 @@ exporters:
   googlecloud:
     project: my-gcp-project-id
     user_agent: cloud-solutions/unified-secops-usage-v1.0
-  # chronicle/chronicle_w_labels:
-  #   compression: gzip
-  #   creds_file_path: /opt/observiq-otel-collector/credentials.json
-  #   customer_id: 83f20260-4074-4e4f-a83d-6925eb07552f
-  #   endpoint: malachiteingestion-pa.googleapis.com
-  #   ingestion_labels:
-  #       env: dev
-  #   log_type: CATCH_ALL
-  #   namespace: testNamespace
-  #   raw_log_field: body
 
 # Services specify how to construct the data pipelines using
 # the configurations above.
