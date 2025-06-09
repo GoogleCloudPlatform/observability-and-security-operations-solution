@@ -1,4 +1,4 @@
-# Unified SecOps Solution - terraform code
+# Unified SecOps Solution
 
 This repository contains the source code to implement the Unified SecOps
 Solution on Google Cloud Platform.
