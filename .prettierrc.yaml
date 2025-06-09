@@ -1,0 +1,6 @@
+overrides:
+    - files: "*.md"
+      options:
+          tabWidth: 4
+          embeddedLanguageFormatting: "off"
+          proseWrap: "always"

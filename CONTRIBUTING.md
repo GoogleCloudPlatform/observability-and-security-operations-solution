@@ -24,26 +24,37 @@ information on using pull requests.
 
 ## Linting and Formatting
 
-Many of the files in the repository are checked against linting tools and static code analysis for secure coding practices. This workflow is triggered by [.github/workflows/lint.yaml](.github/workflows/lint.yaml), running multiple lint libraries in [Super-Linter](https://github.com/super-linter/super-linter) with the settings configured in [.github/linters/super-linter.env](.github/linters/super-linter.env)
+Many of the files in the repository are checked against linting tools and static
+code analysis for secure coding practices. This workflow is triggered by
+[.github/workflows/lint.yaml](.github/workflows/lint.yaml), running multiple
+lint libraries in [Super-Linter](https://github.com/super-linter/super-linter)
+with the settings configured in
+[.github/linters/super-linter.env](.github/linters/super-linter.env)
 
-1. To validate that your code passes these checks, use the following methods depending on your environment:
+1. To validate that your code passes these checks, use the following methods
+   depending on your environment:
 
-   1. **GitHub Actions**: GitHub Actions will automatically run all configured checks when a PR is created or modified.
+    1. **GitHub Actions**: GitHub Actions will automatically run all configured
+       checks when a PR is created or modified.
 
-   1. **Local**: You can manually trigger the tests in a docker container from your local environment with the following command:
+    1. **Local**: You can manually trigger the tests in a docker container from
+       your local environment with the following command:
 
-      ```bash
-      scripts/lint.sh
-      ```
+        ```bash
+        scripts/lint.sh
+        ```
 
-1. For issues that can be fixed automatically, you can automatically fix issues in your local environment with the following methods:
+1. For issues that can be fixed automatically, you can automatically fix issues
+   in your local environment with the following methods:
 
-   1. **Fix mode**: Run super-linter locally in fix mode by setting an environment variable to additionally run automatic fixes for the libraries configure
+    1. **Fix mode**: Run super-linter locally in fix mode by setting an
+       environment variable to additionally run automatic fixes for the
+       libraries configure
 
-      ```bash
-      export LINTER_CONTAINER_FIX_MODE=true
-      scripts/lint.sh
-      ```
+        ```bash
+        export LINTER_CONTAINER_FIX_MODE=true
+        scripts/lint.sh
+        ```
 
 ## Community Guidelines
 
