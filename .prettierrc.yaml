@@ -1,6 +1,16 @@
+# Global Prettier defaults translated from your prettier.config.js
+arrowParens: always
+jsxSingleQuote: false
+printWidth: 80
+semi: true
+singleAttributePerLine: false
+tabWidth: 2
+trailingComma: all
+useTabs: false
+
 overrides:
-    - files: "*.md"
-      options:
-          tabWidth: 4
-          embeddedLanguageFormatting: "off"
-          proseWrap: "always"
+  - files: "*.md"
+    options:
+      tabWidth: 4
+      embeddedLanguageFormatting: "off"
+      proseWrap: "always"
