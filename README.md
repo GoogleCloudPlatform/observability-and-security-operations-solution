@@ -7,7 +7,7 @@ Solution on Google Cloud Platform.
 
 The following diagram shows a high-level view of the solution architecture
 
-![Solution Architecture](doc/diagrams/hld/original-with-flows/unified-secops-srd.svg "Solution Architecture")
+![Solution Architecture](doc/diagrams/hld/base-only/unified-secops-srd.svg "Solution Architecture")
 
 The diagram illustrates the following concepts and data flows:
 
