@@ -1,0 +1,72 @@
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# sudo tee /opt/observiq-otel-collector/config.yaml > /dev/null <<'EOF'
+
+# Receivers collect metrics from a source. The host metrics receiver will
+# get CPU load metrics about the machine the agent is running on
+# every minute.
+receivers:
+  hostmetrics:
+    collection_interval: 60s
+    scrapers:
+      cpu:
+      disk:
+      load:
+      filesystem:
+      memory:
+      network:
+      paging:
+      processes:
+  filelog:
+    include: ["/var/log/*"]
+    include_file_path: true
+    include_file_name: true
+    preserve_leading_whitespaces: true
+
+# Processors enable mutation of data before it is exported.
+processors:
+  transform/severity_parse:
+    log_statements:
+      - context: log
+        statements:
+          - set(severity_text, "Info") where IsMatch(body.string, ".*INFO.*")
+          - set(severity_text, "Warn") where IsMatch(body.string, ".*WARN.*")
+          - set(severity_text, "Error") where IsMatch(body.string, ".*ERROR.*")
+          - set(severity_text, "Fatal") where IsMatch(body.string, ".*FATAL.*")
+          - set(severity_text, "Debug") where IsMatch(body.string, ".*DEBUG.*")
+          - set(severity_text, "Trace") where IsMatch(body.string, ".*TRACE.*")
+
+# Exporters send the data to a destination, in this case GCP.
+# A credential set is required for SecOps (Chronicle) -- see README.md
+exporters:
+  googlecloud:
+    project: my-gcp-project-id
+    user_agent: cloud-solutions/unified-secops-usage-v1.0
+
+# Services specify how to construct the data pipelines using
+# the configurations above.
+service:
+  pipelines:
+    metrics:
+      receivers: [hostmetrics]
+      exporters: [googlecloud]
+    logs/cloudlogging:
+      receivers: [filelog]
+      processors: [transform/severity_parse]
+      exporters: [googlecloud]
+    # logs/secops:
+    #   receivers: [filelog]
+    #   processors: [transform/severity_parse]
+    #   exporters: [chronicle/chronicle_w_labels]
