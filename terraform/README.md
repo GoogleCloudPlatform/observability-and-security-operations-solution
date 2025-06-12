@@ -237,8 +237,8 @@ secops_pubsub_feed_endpoint="<ENDPOINT>" # Available under "View Feed > Details"
     additionally add the following values to your `terraform.tfvars` file:
 
 ```sh
-log_router_filter_pubsub_to_secops="log_id("cloudaudit.googleapis.com/activity")" #replace with the appropriate log filter
-log_router_filter_storage_to_secops="labels.\"log.file.path\"=\"/var/log/apache.json\"" #replace with the appropriate log filter
+log_router_filter_pubsub_to_secops="labels.\"log.file.path\"=\"/var/log/apache.json\"" #replace with the appropriate log filter
+log_router_filter_storage_to_secops="log_id("cloudaudit.googleapis.com/activity")" #replace with the appropriate log filter
 ```
 
 1.  Review the proposed changes and apply them:
