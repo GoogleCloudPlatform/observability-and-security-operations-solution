@@ -11,12 +11,12 @@ The following diagram shows a high-level view of the solution architecture:
 
 This Terraform directory deploys the following compoments:
 
--   Resources under "centralized ingestion" that define to where are logs are
-    routed, based on matching filters
--   Resources under "infrastructure for custom feeds" to configure data feeds
-    from Cloud Logging that are consumable by SecOps
--   Resources under "analysis" to retain logs on GCP for analysis or joins with
-    other datasets (excluding Looker)
+- Resources under "centralized ingestion" that define to where are logs are
+  routed, based on matching filters
+- Resources under "infrastructure for custom feeds" to configure data feeds
+  from Cloud Logging that are consumable by SecOps
+- Resources under "analysis" to retain logs on GCP for analysis or joins with
+  other datasets (excluding Looker)
 
 Configuration of non-GCP environments, other workloads on GCP, Looker, and other
 detailed usage of the SecOps platform is out of scope for this repository.
@@ -30,50 +30,50 @@ of the resource manager hierarchy:
 
 Your GCP organization contains the following resources:
 
--   **Organization-level log routers**: This repository deploys log router
-    resources at the oranization node. This allows the routing to consistently
-    apply to all child resources (folders and projects) under the organization
-    node.
--   **Folders**: This repoistory does not require any particular folder
-    structure, but we assume that projects used with this repository are created
-    in a central folder used for shared services, security tools, or similar. We
-    assume that projects for workload resources are managed in a separate
-    folder. For guidance on designing a folder hierarchy, see the
-    [organization structure section of the Enterprise Foundations Blueprint](https://cloud.google.com/architecture/security-foundations/organization-structure)
--   **Projects**: This repository deploys resources to the following projects
-    that you have already created in your environment:
-    -   SecOps management project: A SecOps instance is
-        [associated with a GCP project](https://cloud.google.com/chronicle/docs/onboard/configure-cloud-project)
-        as a control layer for the SecOps instance. Because certain resources
-        used for feeds in SecOps must be under this project, we recommend that
-        all your custom feed infrastructure is also deployed to this project.
-        This project is configured by setting `project_id` in Terraform.
-        variables.
-    -   (Optional) Log retention project: You may choose to export the logs
-        retained on GCP to a separate project. This separation can be helpful if
-        you have existing projects for managing a central datalake, or if you
-        have different team responsible for administering access to the data.
-        This project is configured by setting `analysis_project_id` in
-        Terraform.
-    -   (Optional) Workload project: A synthetic workload is created to simulate
-        log traffic from an Apache web server workload that is deployed to a VM
-        running in GCP. This project is configured by setting
-        `workload_project_id` in Terraform.
-    -   (Optional) Looker management project: If using Looker, Looker requires a
-        GCP project to manage the subscription and configuration. For separation
-        of duties, we recommend using a separate project. This project is not
-        configured as part of this Terraform repository.
+- **Organization-level log routers**: This repository deploys log router
+  resources at the oranization node. This allows the routing to consistently
+  apply to all child resources (folders and projects) under the organization
+  node.
+- **Folders**: This repoistory does not require any particular folder
+  structure, but we assume that projects used with this repository are created
+  in a central folder used for shared services, security tools, or similar. We
+  assume that projects for workload resources are managed in a separate
+  folder. For guidance on designing a folder hierarchy, see the
+  [organization structure section of the Enterprise Foundations Blueprint](https://cloud.google.com/architecture/security-foundations/organization-structure)
+- **Projects**: This repository deploys resources to the following projects
+  that you have already created in your environment:
+  - SecOps management project: A SecOps instance is
+    [associated with a GCP project](https://cloud.google.com/chronicle/docs/onboard/configure-cloud-project)
+    as a control layer for the SecOps instance. Because certain resources
+    used for feeds in SecOps must be under this project, we recommend that
+    all your custom feed infrastructure is also deployed to this project.
+    This project is configured by setting `project_id` in Terraform.
+    variables.
+  - (Optional) Log retention project: You may choose to export the logs
+    retained on GCP to a separate project. This separation can be helpful if
+    you have existing projects for managing a central datalake, or if you
+    have different team responsible for administering access to the data.
+    This project is configured by setting `analysis_project_id` in
+    Terraform.
+  - (Optional) Workload project: A synthetic workload is created to simulate
+    log traffic from an Apache web server workload that is deployed to a VM
+    running in GCP. This project is configured by setting `workload_project_id`
+    in Terraform.
+  - (Optional) Looker management project: If using Looker, Looker requires a
+    GCP project to manage the subscription and configuration. For separation
+    of duties, we recommend using a separate project. This project is not
+    configured as part of this Terraform repository.
 
 Google-managed environments will provide the following resources:
 
--   SecOps Instance: Your instance of SecOps is a managed service outside of
-    your GCP organization but is
-    [associated with a GCP project](https://cloud.google.com/chronicle/docs/onboard/configure-cloud-project).
--   Managed BigQuery Datalake: The managed BigQuery Datalake is created in a
-    Google-managed project outside of your Organization. After you configure
-    [Google SecOps data in BigQuery](https://cloud.google.com/chronicle/docs/reports/overview-chronicle-bigquery),
-    you will have access to query this dataset and join the normalized security
-    data to your logs in the log retention project.
+- SecOps Instance: Your instance of SecOps is a managed service outside of
+  your GCP organization but is
+  [associated with a GCP project](https://cloud.google.com/chronicle/docs/onboard/configure-cloud-project).
+- Managed BigQuery Datalake: The managed BigQuery Datalake is created in a
+  Google-managed project outside of your Organization. After you configure
+  [Google SecOps data in BigQuery](https://cloud.google.com/chronicle/docs/reports/overview-chronicle-bigquery),
+  you will have access to query this dataset and join the normalized security
+  data to your logs in the log retention project.
 
 ### Direct ingestion feeds
 
@@ -97,8 +97,8 @@ feedSourceType:[GOOGLE_CLOUD_STORAGE_V2](https://cloud.google.com/chronicle/docs
 
 There are two example feeds deployed by this repository:
 
--   A PubSub-based feed used for synthetic Apache log traffic
--   A Cloud-Storage-based feed for GCP Cloud Audit logs
+- A PubSub-based feed used for synthetic Apache log traffic
+- A Cloud-Storage-based feed for GCP Cloud Audit logs
 
 In real usage you would not likely use a custom ingestion feed for GCP Cloud
 Audit, because these logs are already supported by the direct ingestion.
@@ -127,18 +127,18 @@ Operations cannot be automated in Terraform.
 
 This Solution assumes the following:
 
--   You have purchased an Enterprise+ license for Google Security Operations and
-    associated it with your Google Cloud organization.
+- You have purchased an Enterprise+ license for Google Security Operations and
+  associated it with your Google Cloud organization.
 
--   You have purchased a license for Looker and associated it with your Google
-    Cloud organization.
+- You have purchased a license for Looker and associated it with your Google
+  Cloud organization.
 
--   Your user identity interacting with the Google Security Operations console
-    must have permission to modify feeds (`roles/chronicle.admin`).
+- Your user identity interacting with the Google Security Operations console
+  must have permission to modify feeds (`roles/chronicle.admin`).
 
--   You have configured
-    [direct ingestion for supported log types](https://cloud.google.com/chronicle/docs/ingestion/default-parsers/ingest-gcp-logs#option_1_direct_ingestion)
-    through the Google Cloud console.
+- You have configured
+  [direct ingestion for supported log types](https://cloud.google.com/chronicle/docs/ingestion/default-parsers/ingest-gcp-logs#option_1_direct_ingestion)
+  through the Google Cloud console.
 
 ### Project view of resources
 
@@ -158,13 +158,13 @@ perform the follow steps:
     [Cloud Shell](https://shell.cloud.google.com/?show=ide%2Cterminal).
     Alternatively, to deploy this repository using a local terminal:
 
-    -   [install](https://cloud.google.com/sdk/docs/install) and
-        [initialize](https://cloud.google.com/sdk/docs/initializing) the gcloud
-        CLI
-    -   [install Terraform](https://developer.hashicorp.com/terraform/tutorials/gcp-get-started/install-cli)
-    -   [install the Git CLI](https://github.com/git-guides/install-git)
-    -   [Set up application default credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc)
-        for use by Terraform
+    - [install](https://cloud.google.com/sdk/docs/install) and
+      [initialize](https://cloud.google.com/sdk/docs/initializing) the gcloud
+      CLI
+    - [install Terraform](https://developer.hashicorp.com/terraform/tutorials/gcp-get-started/install-cli)
+    - [install the Git CLI](https://github.com/git-guides/install-git)
+    - [Set up application default credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc)
+      for use by Terraform
 
 1.  In Cloud Shell or your preferred terminal, clone this repository:
 
@@ -209,20 +209,20 @@ for the following feed types.
 
 1.  [Create a feed for Google Cloud Storage](https://cloud.google.com/chronicle/docs/administration/feed-management#storage-example).
 
-    -   This step requires the URI of a storage bucket you have already created.
-    -   Choose log type "GCP Cloud Audit". If you choose a different log type,
-        you must also modify the log router filter in Terraform variables.
-    -   After you complete this step, copy the value of the "Chronicle Service
-        Account" available in the feed properties. You need this value for
-        granting permission for Chronicle to read from the storage bucket.
+    - This step requires the URI of a storage bucket you have already created.
+    - Choose log type "GCP Cloud Audit". If you choose a different log type,
+      you must also modify the log router filter in Terraform variables.
+    - After you complete this step, copy the value of the "Chronicle Service
+      Account" available in the feed properties. You need this value for
+      granting permission for Chronicle to read from the storage bucket.
 
 1.  [Create a feed for PubSub](https://cloud.google.com/chronicle/docs/administration/feed-management#setup-pubsub-push).
 
-    -   Choose log type "Apache". If you choose a different log type, you must
-        also modify the log router filter in Terraform variables.
-    -   After you complete this step, copy the value of the endpoint in
-        "Endpoint information" under feed details. You need this value for
-        configuring the Pub/Sub push subscriber.
+    - Choose log type "Apache". If you choose a different log type,
+      you must also modify the log router filter in Terraform variables.
+    - After you complete this step, copy the value of the endpoint in
+      "Endpoint information" under feed details. You need this value for
+      configuring the Pub/Sub push subscriber.
 
 ### Update Terraform with values from SecOps
 
