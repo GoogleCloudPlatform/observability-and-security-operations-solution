@@ -42,27 +42,27 @@ Your GCP organization contains the following resources:
   [organization structure section of the Enterprise Foundations Blueprint](https://cloud.google.com/architecture/security-foundations/organization-structure)
 - **Projects**: This repository deploys resources to the following projects
   that you have already created in your environment:
-  - SecOps management project: A SecOps instance is
-    [associated with a GCP project](https://cloud.google.com/chronicle/docs/onboard/configure-cloud-project)
-    as a control layer for the SecOps instance. Because certain resources
-    used for feeds in SecOps must be under this project, we recommend that
-    all your custom feed infrastructure is also deployed to this project.
-    This project is configured by setting `project_id` in Terraform.
-    variables.
-  - (Optional) Log retention project: You may choose to export the logs
-    retained on GCP to a separate project. This separation can be helpful if
-    you have existing projects for managing a central datalake, or if you
-    have different team responsible for administering access to the data.
-    This project is configured by setting `analysis_project_id` in
-    Terraform.
-  - (Optional) Workload project: A synthetic workload is created to simulate
-    log traffic from an Apache web server workload that is deployed to a VM
-    running in GCP. This project is configured by setting `workload_project_id`
-    in Terraform.
-  - (Optional) Looker management project: If using Looker, Looker requires a
-    GCP project to manage the subscription and configuration. For separation
-    of duties, we recommend using a separate project. This project is not
-    configured as part of this Terraform repository.
+    - SecOps management project: A SecOps instance is
+      [associated with a GCP project](https://cloud.google.com/chronicle/docs/onboard/configure-cloud-project)
+      as a control layer for the SecOps instance. Because certain resources
+      used for feeds in SecOps must be under this project, we recommend that
+      all your custom feed infrastructure is also deployed to this project.
+      This project is configured by setting `project_id` in Terraform.
+      variables.
+    - (Optional) Log retention project: You may choose to export the logs
+      retained on GCP to a separate project. This separation can be helpful if
+      you have existing projects for managing a central datalake, or if you
+      have different team responsible for administering access to the data.
+      This project is configured by setting `analysis_project_id` in
+      Terraform.
+    - (Optional) Workload project: A synthetic workload is created to simulate
+      log traffic from an Apache web server workload that is deployed to a VM
+      running in GCP. This project is configured by setting `workload_project_id`
+      in Terraform.
+    - (Optional) Looker management project: If using Looker, Looker requires a
+      GCP project to manage the subscription and configuration. For separation
+      of duties, we recommend using a separate project. This project is not
+      configured as part of this Terraform repository.
 
 Google-managed environments will provide the following resources:
 
