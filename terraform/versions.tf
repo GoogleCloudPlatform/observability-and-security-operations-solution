@@ -27,6 +27,6 @@ terraform {
   }
 
   provider_meta "google" {
-    module_name = "cloud-solutions/unified-secops-deploy-v1.0.0"
+    module_name = "cloud-solutions/obsecops-solution-deploy-v1.0.0"
   }
 }

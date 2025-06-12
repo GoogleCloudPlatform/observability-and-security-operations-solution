@@ -33,7 +33,7 @@ module "log_router_logbucket" {
 }
 
 module "log_destination_loganalytics" {
-  name                     = "unified-secops-logbucket-${random_string.suffix.result}"
+  name                     = "obsecops-logbucket-${random_string.suffix.result}"
   source                   = "terraform-google-modules/log-export/google//modules/logbucket"
   version                  = "~> 11.0"
   log_sink_writer_identity = module.log_router_gcs.writer_identity

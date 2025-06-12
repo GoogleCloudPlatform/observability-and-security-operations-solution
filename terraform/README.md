@@ -1,13 +1,12 @@
-# Unified SecOps Solution - Terraform Code
+# Observability and Security Operations Solution- Terraform Code
 
-This repository contains the source code to implement the Unified SecOps
-Solution on Google Cloud Platform.
+This repository contains sample code to help you implement the Observability and Security Operations Solution on Google Cloud Platform.
 
 ## Solution Architecture
 
 The following diagram shows a high-level view of the solution architecture:
 
-![Solution Architecture](../doc/diagrams/hld/base-only/unified-secops-srd.svg "Solution Architecture")
+![Solution Architecture](../doc/diagrams/hld/base-only/obsecops-solution-srd.svg "Solution Architecture")
 
 This Terraform directory deploys the following compoments:
 
@@ -31,10 +30,10 @@ of the resource manager hierarchy:
 Your GCP organization contains the following resources:
 
 - **Organization-level log routers**: This repository deploys log router
-  resources at the oranization node. This allows the routing to consistently
+  resources at the organization node. This allows the routing to consistently
   apply to all child resources (folders and projects) under the organization
   node.
-- **Folders**: This repoistory does not require any particular folder
+- **Folders**: This repository does not require any particular folder
   structure, but we assume that projects used with this repository are created
   in a central folder used for shared services, security tools, or similar. We
   assume that projects for workload resources are managed in a separate
@@ -54,11 +53,11 @@ Your GCP organization contains the following resources:
       you have existing projects for managing a central datalake, or if you
       have different team responsible for administering access to the data.
       This project is configured by setting `analysis_project_id` in
-      Terraform.
+      Terraform. If this variable is not specified, resoruces are deployed to the same project as your SecOps management project.
     - (Optional) Workload project: A synthetic workload is created to simulate
       log traffic from an Apache web server workload that is deployed to a VM
       running in GCP. This project is configured by setting `workload_project_id`
-      in Terraform.
+      in Terraform. If this variable is not specified, resoruces are deployed to the same project as your SecOps management project.
     - (Optional) Looker management project: If using Looker, Looker requires a
       GCP project to manage the subscription and configuration. For separation
       of duties, we recommend using a separate project. This project is not
@@ -101,7 +100,7 @@ There are two example feeds deployed by this repository:
 - A Cloud-Storage-based feed for GCP Cloud Audit logs
 
 In real usage you would not likely use a custom ingestion feed for GCP Cloud
-Audit, because these logs are already supported by the direct ingestion.
+Audit, because these logs are already supported by the direct ingestion. This example is just to demonstrate how to configure the feed, using a widely available log type.
 
 You must configure a feed for each of the
 [supported log sources](https://cloud.google.com/chronicle/docs/ingestion/parser-list/supported-default-parsers)
@@ -140,10 +139,6 @@ This Solution assumes the following:
   [direct ingestion for supported log types](https://cloud.google.com/chronicle/docs/ingestion/default-parsers/ingest-gcp-logs#option_1_direct_ingestion)
   through the Google Cloud console.
 
-### Project view of resources
-
-![Solution Architecture](../doc/diagrams/project-hierarchy/hierarchy.svg "Project Hierarchy")
-
 ### Deploy infrastructure-as-Code resources
 
 To deploy the Infrastructure-as-Code (IaC) resources needed for this solution,
@@ -168,14 +163,15 @@ perform the follow steps:
 
 1.  In Cloud Shell or your preferred terminal, clone this repository:
 
+    ```sh
+    git clone https://github.com/GoogleCloudPlatform/observability-and-security-operations-solution.git
+    ```
+
 1.  Navigate to the Terraform directory:
 
     ```sh
-    cd <YOUR_REPOSITORY>/unified-secops/terraform
+    cd observability-and-security-operations-solution/terraform
     ```
-
-    Where `<YOUR_REPOSITORY>` is the path to the directory where you cloned this
-    repository.
 
 1.  Create a file `terraform.tfvars` and set the required variables:
 
@@ -241,8 +237,8 @@ secops_pubsub_feed_endpoint="<ENDPOINT>" # Available under "View Feed > Details"
     additionally add the following values to your `terraform.tfvars` file:
 
 ```sh
-log_router_filter_pubsub_to_secops="log_id("cloudaudit.googleapis.com/activity")" #replace with the appropriate log filter, default is
-log_router_filter_storage_to_secops="labels.\"log.file.path\"=\"/var/log/apache.json\"" #replace with the appropriate log filter
+log_router_filter_pubsub_to_secops="labels.\"log.file.path\"=\"/var/log/apache.json\"" #replace with the appropriate log filter
+log_router_filter_storage_to_secops="log_id("cloudaudit.googleapis.com/activity")" #replace with the appropriate log filter
 ```
 
 1.  Review the proposed changes and apply them:

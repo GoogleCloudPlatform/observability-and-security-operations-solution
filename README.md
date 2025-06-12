@@ -1,13 +1,12 @@
-# Unified SecOps Solution
+# Observability and Security Operations Solution
 
-This repository contains the source code to implement the Unified SecOps
-Solution on Google Cloud Platform.
+This repository contains sample code to help you implement the Observability and Security Operations Solution on Google Cloud Platform.
 
 ## Solution Architecture
 
-The following diagram shows a high-level view of the solution architecture
+The following diagram shows a high-level view of the solution architecture:
 
-![Solution Architecture](doc/diagrams/hld/base-only/unified-secops-srd.svg "Solution Architecture")
+![Solution Architecture](doc/diagrams/hld/base-only/obsecops-solution-srd.svg "Solution Architecture")
 
 The diagram illustrates the following concepts and data flows:
 
