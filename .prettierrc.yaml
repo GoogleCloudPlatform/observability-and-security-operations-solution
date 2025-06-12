@@ -23,8 +23,8 @@ trailingComma: all
 useTabs: false
 
 overrides:
-  - files: "*.md"
+  - files: "**/*.md"
     options:
       tabWidth: 4
       embeddedLanguageFormatting: "off"
-      proseWrap: "always"
+      proseWrap: "preserve"

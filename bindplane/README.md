@@ -3,25 +3,25 @@
 https://cloud.google.com/chronicle/docs/ingestion/use-bindplane-agent#deb_installation
 
 The collector's config file can be found here:
-  /opt/observiq-otel-collector/config.yaml
+/opt/observiq-otel-collector/config.yaml
 
 To view logs from the collector, run:
-  sudo tail -F /opt/observiq-otel-collector/log/collector.log
+sudo tail -F /opt/observiq-otel-collector/log/collector.log
 
 For more information on configuring the collector, see the docs:
-  https://github.com/observIQ/bindplane-otel-collector/tree/main#observiq-opentelemetry-collector
+https://github.com/observIQ/bindplane-otel-collector/tree/main#observiq-opentelemetry-collector
 
 To stop the observiq-otel-collector service, run:
-  sudo systemctl stop observiq-otel-collector
+sudo systemctl stop observiq-otel-collector
 
 To start the observiq-otel-collector service, run:
-  sudo systemctl start observiq-otel-collector
+sudo systemctl start observiq-otel-collector
 
 To restart the observiq-otel-collector service, run:
-  sudo systemctl restart observiq-otel-collector
+sudo systemctl restart observiq-otel-collector
 
 To enable the service on startup, run:
-  sudo systemctl enable observiq-otel-collector
+sudo systemctl enable observiq-otel-collector
 
 ## Note on Bindplane -> SecOps
 
@@ -45,10 +45,10 @@ Because SecOps parsers are typically configured to parse the raw log payload by
 default, you may need to adjust your parsers to account for this encapsulation.
 You may choose one of several methods to do this, including:
 
-*   Modifying the parser to extract the original log payload from the
-    `jsonPayload` or `textPayload` field.
-*   Using a parser extension/customization to extract fields directly from
-    `jsonPayload` or `textPayload`.
+- Modifying the parser to extract the original log payload from the
+  `jsonPayload` or `textPayload` field.
+- Using a parser extension/customization to extract fields directly from
+  `jsonPayload` or `textPayload`.
 
 To use a preprocessing stage, you may find the following SecOps `grok` parser code
 helpful, which unpacks the `jsonPayload` field into the base log message so that
